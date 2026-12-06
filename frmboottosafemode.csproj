@@ -18,6 +18,7 @@
 	<Description>Easily boot to minimal Safe Mode — just one click
 </Description>
 	<Copyright>2026</Copyright>
+	<Version>1.2.1</Version>
 	<PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
