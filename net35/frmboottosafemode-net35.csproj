@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net35</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <Nullable>disable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <AssemblyName>BOOT TO SAFE MODE</AssemblyName>
+    <Title>$(AssemblyName)</Title>
+    <Authors>Thanh Nguyen</Authors>
+    <Description>Easily boot to minimal Safe Mode — just one click</Description>
+    <Copyright>2026</Copyright>
+    <!-- GenerateResourceUsePreserializedResources bị bỏ vì yêu cầu System.Resources.Extensions (net4.5+) -->
+    <!-- Dùng BinaryFormatter mặc định của .NET 3.5 để xử lý resource icon -->
+  </PropertyGroup>
+
+  <!-- Form1.cs nằm trong folder này (đã xóa nullable annotations không hợp lệ với C# 7.3) -->
+  <!-- SDK tự include Form1.cs từ folder hiện tại -->
+  <!-- Program.cs và Form1.Designer.cs link trực tiếp từ thư mục cha -->
+  <ItemGroup>
+    <Compile Include="..\Program.cs" />
+    <Compile Include="..\Form1.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <!-- net35 cần reference rõ ràng (SDK không tự thêm cho WinForms cũ) -->
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+
+</Project>

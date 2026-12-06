@@ -1,4 +1,6 @@
-﻿using System.Diagnostics;
+﻿using System;
+using System.Diagnostics;
+using System.Windows.Forms;
 
 namespace frmboottosafemode
 {
@@ -45,6 +47,13 @@ namespace frmboottosafemode
             this.Text = $"Boot to Safe Mode - {DateTime.Now:dd/MM/yyyy HH:mm:ss}";
         }
 
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            timer?.Stop();
+            timer?.Dispose();
+            base.OnFormClosed(e);
+        }
+
         private void btnboot_Click(object sender, EventArgs e)
         {
             try
@@ -79,9 +88,9 @@ namespace frmboottosafemode
         {
             var psi = new ProcessStartInfo(fileName, arguments)
             {
-                UseShellExecute = true,
-                Verb = "runas",
-                CreateNoWindow = true
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardError = true
             };
 
             try
@@ -90,18 +99,28 @@ namespace frmboottosafemode
                 {
                     if (process != null)
                     {
+                        string error = process.StandardError.ReadToEnd().Trim();
                         process.WaitForExit();
-                        return true;  // ✅ Thành công
+                        if (process.ExitCode == 0)
+                        {
+                            return true;
+                        }
+
+                        string detail = string.IsNullOrEmpty(error)
+                            ? $"Mã lỗi: {process.ExitCode}"
+                            : error;
+                        MessageBox.Show($"Lệnh '{fileName}' thất bại: {detail}",
+                            "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
             }
-            catch (System.ComponentModel.Win32Exception ex)
+            catch (Exception ex)
             {
-                MessageBox.Show($"Không thể chạy lệnh với quyền admin: {ex.Message}", 
+                MessageBox.Show($"Không thể chạy lệnh: {ex.Message}",
                     "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
-            return false;  // ❌ Thất bại
+            return false;
         }
 
     }

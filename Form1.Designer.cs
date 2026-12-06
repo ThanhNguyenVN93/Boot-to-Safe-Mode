@@ -1,4 +1,7 @@
-﻿namespace frmboottosafemode
+﻿using System.Drawing;
+using System.Windows.Forms;
+
+namespace frmboottosafemode
 {
     partial class Form1
     {

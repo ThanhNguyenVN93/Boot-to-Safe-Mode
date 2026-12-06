@@ -1,17 +1,17 @@
 # Boot to Safe Mode Tool
 
-> A Windows Forms application built with .NET 8 to manage boot modes (Safe Mode / Normal Mode).
+> A Windows Forms application built with .NET Framework 4.8 to manage boot modes (Safe Mode / Normal Mode).
 
 ## 🎯 Overview
 
 **Boot to Safe Mode Tool** is a lightweight desktop application that allows users to easily switch between Normal Mode and Safe Mode (minimal) on Windows systems. The application provides an intuitive GUI for managing boot configurations without manually editing system files.
 
 ### Key Highlights
-- ✅ **Single executable** (~173 MB self-contained .exe)
-- ✅ **No dependencies** (.NET 8 runtime included)
+- ✅ **Small executable** (framework-dependent, relies on the .NET Framework 4.8 runtime already on Windows)
+- ✅ **No runtime to download** (.NET Framework 4.8 ships with/updates via Windows)
 - ✅ **Windows 10+** tested and compatible
 - ✅ **MIT Licensed** - Open source
-- ✅ **Written in C# 12.0**
+- ✅ **Written in C# (latest language version)**
 
 ---
 
@@ -45,9 +45,9 @@
 |-----------|-------------|
 | **OS** | Windows 10 or later (Windows 11 recommended) |
 | **Architecture** | x64 (64-bit) |
-| **.NET Runtime** | Included in .exe (self-contained) |
+| **.NET Runtime** | .NET Framework 4.8 (pre-installed on most modern Windows systems) |
 | **Administrator Rights** | Required (prompted via UAC) |
-| **Disk Space** | ~173 MB for application |
+| **Disk Space** | A few hundred KB for the application itself |
 
 ---
 
@@ -145,10 +145,11 @@ Form1.cs (Main Window)
 ### Core Technologies
 | Technology | Version | Usage |
 |-----------|---------|-------|
-| **.NET SDK** | 8.0.25 | Framework |
-| **C#** | 12.0 | Programming Language |
-| **Windows Forms** | .NET 8 | UI Framework |
+| **.NET Framework** | 4.8 | Runtime |
+| **C#** | Latest (LangVersion=latest) | Programming Language |
+| **Windows Forms** | .NET Framework 4.8 | UI Framework |
 | **Windows API** | Win32 | Boot Mode Detection |
+| **ILRepack.Lib.MSBuild.Task** | 2.0.45 | Merges all output DLLs into a single .exe on Release builds |
 
 ### Key Methods
 
@@ -271,13 +272,14 @@ bcdedit /?
 ### Error: Application won't start
 
 **Cause**: 
-- .NET 8 runtime not included (wrong .exe version)
+- .NET Framework 4.8 not installed on the machine
 - Corrupted download
 
 **Solution**:
 ```
-1. Re-download the official .exe
-2. Verify file size (~173 MB)
+1. Install/update .NET Framework 4.8:
+   https://dotnet.microsoft.com/download/dotnet-framework/net48
+2. Re-download the official .exe
 3. Check Windows Event Viewer for errors:
    Settings → System → Event Viewer → Windows Logs → System
 ```
@@ -290,11 +292,10 @@ bcdedit /?
 ```xml
 <PropertyGroup>
   <OutputType>WinExe</OutputType>                    <!-- Windows Application -->
-  <TargetFramework>net8.0-windows</TargetFramework>  <!-- .NET 8 Windows -->
+  <TargetFramework>net48</TargetFramework>            <!-- .NET Framework 4.8 -->
+  <LangVersion>latest</LangVersion>                  <!-- Modern C# syntax on Framework -->
   <UseWindowsForms>true</UseWindowsForms>            <!-- Windows Forms UI -->
-  <PublishSingleFile>false</PublishSingleFile>       <!-- Multiple files output -->
-  <SelfContained>false</SelfContained>               <!-- Framework-dependent -->
-  <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
   <DebugType>none</DebugType>                        <!-- No debug symbols -->
   <Nullable>enable</Nullable>                        <!-- Nullable reference types -->
 </PropertyGroup>
@@ -312,9 +313,12 @@ frmboottosafemode/
 ├── frmboottosafemode.sln              (Solution file)
 ├── README.md                          (This file)
 ├── LICENSE                            (MIT License)
-└── bin/Release/net8.0-windows/publish/
-    └── frmboottosafemode.exe          (Output executable)
+└── bin/Release/net48/
+    ├── BOOT TO SAFE MODE.exe          (Single merged executable — all deps ILRepacked in)
+    └── BOOT TO SAFE MODE.exe.config   (Runtime version config, not a code dependency)
 ```
+
+> Debug builds keep separate DLLs for easier debugging; ILRepack merging only runs for `-c Release` builds.
 
 ### Application Manifest
 ```xml
@@ -326,7 +330,8 @@ frmboottosafemode/
 <!-- Windows 10+ -->
 
 <!-- Display Settings -->
-<dpiAware>true</dpiAware>
+<dpiAware>true/PM</dpiAware>
+<dpiAwareness>PerMonitorV2</dpiAwareness>
 <longPathAware>true</longPathAware>
 ```
 
@@ -336,8 +341,9 @@ frmboottosafemode/
 
 ### Prerequisites
 ```
-- Visual Studio 2022+ or Visual Studio Code
-- .NET 8 SDK (https://dotnet.microsoft.com/download/dotnet/8.0)
+- Visual Studio 2022+ (with .NET desktop development workload) or Visual Studio Code
+- .NET Framework 4.8 Developer Pack (https://dotnet.microsoft.com/download/dotnet-framework/net48)
+- .NET SDK (for the `dotnet` CLI build tooling)
 - Windows 10+ development machine
 ```
 
@@ -354,20 +360,15 @@ dotnet restore
 # Build Release
 dotnet build -c Release
 
-# Publish
-dotnet publish -c Release
-
 # Output location:
-# bin\Release\net8.0-windows\publish\frmboottosafemode.exe
+# bin\Release\net48\BOOT TO SAFE MODE.exe
 ```
 
 #### Using Visual Studio
 ```
 1. Open frmboottosafemode.sln
 2. Build → Build Solution (Ctrl+Shift+B)
-3. Right-click project → Publish
-4. Select FolderProfile
-5. Click Publish
+3. Output: bin\Release\net48\BOOT TO SAFE MODE.exe
 ```
 
 ---
@@ -395,7 +396,9 @@ dotnet publish -c Release
 - ✅ Real-time clock display
 - ✅ UAC elevation handling
 - ✅ Error handling and user feedback
-- ✅ .NET 8 self-contained deployment
+
+### Version 1.1
+- 🔄 Downgraded target framework from .NET 8 to .NET Framework 4.8 for wider Windows compatibility (no runtime download required)
 
 ---
 
@@ -417,7 +420,7 @@ A: Not in this version. This is on the feature roadmap for v2.0.
 A: Likely not without proper group policy configuration. Domain policies may restrict `bcdedit` usage.
 
 **Q: How large is the executable?**
-A: ~173 MB. This includes the entire .NET 8 runtime and Windows Forms libraries.
+A: A few hundred KB — it's framework-dependent and relies on the .NET Framework 4.8 already present on the OS, rather than bundling a runtime.
 
 **Q: Can I compress the .exe file?**
 A: Yes, but decompression will be required before execution. Runtime compression tools like UPX may work.
@@ -482,16 +485,16 @@ For issues, questions, or suggestions:
 
 ## 🙏 Acknowledgments
 
-- Built with [.NET 8](https://dotnet.microsoft.com/)
+- Built with [.NET Framework 4.8](https://dotnet.microsoft.com/download/dotnet-framework/net48)
 - Windows Forms for UI framework
 - Microsoft for Windows API documentation
 
 ---
 
 **Project**: Boot to Safe Mode Tool  
-**Latest Update**: March 19, 2025  
-**Version**: 1.0  
+**Latest Update**: July 2, 2026  
+**Version**: 1.1  
 **License**: MIT  
-**Language**: C# 12.0  
+**Language**: C# (latest)  
 **Target Platform**: Windows 10+  
 **Architecture**: x64

@@ -1,0 +1,21 @@
+🇻🇳 TIẾNG VIỆT
+Khởi động vào Safe Mode chỉ với 1 cú nhấp!
+Không cần F8, không cần menu khôi phục. Mở tool, bấm nút, chọn xong là máy tự khởi động lại vào Safe Mode (hoặc về chế độ bình thường).
+✅ Windows 10 / 11
+✅ Windows 7 SP1
+Miễn phí, mã nguồn mở.
+👉 Tải về: https://github.com/ThanhNguyenVN93/Boot-to-Safe-Mode/releases/tag/safemode
+
+#Windows #SafeMode #MienPhi
+
+---
+
+🇬🇧 ENGLISH
+Boot into Safe Mode in one click!
+No F8 spam, no recovery menus. Open the tool, click the button, and your PC restarts straight into Safe Mode (or back to normal).
+✅ Windows 10 / 11
+✅ Windows 7 SP1
+Free and open source.
+👉 Download: https://github.com/ThanhNguyenVN93/Boot-to-Safe-Mode/releases/tag/safemode
+
+#Windows #SafeMode #OpenSource

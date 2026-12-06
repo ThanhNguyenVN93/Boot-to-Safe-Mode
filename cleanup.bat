@@ -71,9 +71,9 @@ if exist "*.user" (
 echo.
 
 REM ===== XOA BIN\RELEASE\DEBUG (neu co) =====
-if exist "bin\Release\net8.0-windows\debug" (
-    echo [DELETING] bin\Release\net8.0-windows\debug
-    rmdir /s /q "bin\Release\net8.0-windows\debug" 2>nul
+if exist "bin\Release\net48\debug" (
+    echo [DELETING] bin\Release\net48\debug
+    rmdir /s /q "bin\Release\net48\debug" 2>nul
     if !errorlevel! equ 0 (
         echo          [SUCCESS]
         set /a count+=1
@@ -99,8 +99,8 @@ echo [GIỮ LẠI] Project Files:
 echo          - frmboottosafemode.csproj
 echo          - frmboottosafemode.sln
 echo.
-echo [GIỮ LẠI] Publish Output:
-echo          - bin\Release\net8.0-windows\publish\frmboottosafemode.exe (173MB)
+echo [GIỮ LẠI] Build Output:
+echo          - bin\Release\net48\BOOT TO SAFE MODE.exe
 echo.
 echo [DOCUMENTATION]:
 echo          - README.md
